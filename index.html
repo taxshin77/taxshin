@@ -420,11 +420,36 @@ function closeModal(id){
 document.querySelectorAll('.modal-overlay').forEach(function(el){
   el.addEventListener('click',function(e){if(e.target===el)closeModal(el.id);});
 });
-function submitForm(e,modalId,successId,label){
+var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxkpRP7jQKWFKKuxlJ-yp7tlEcWozju5rAV9d3XLL0B7-6mnl5uVgAGOEAVphyAl-_6/exec';
+
+function submitForm(e, modalId, successId, label) {
   e.preventDefault();
-  document.getElementById('form-'+successId.replace('success-','')).style.display='none';
-  var s=document.getElementById(successId);
-  s.style.display='block';
+  var form = e.target;
+  var name = form.querySelector('input[type=text]') ? form.querySelector('input[type=text]').value : '';
+  var phone = form.querySelector('input[type=tel]') ? form.querySelector('input[type=tel]').value : '';
+  var textarea = form.querySelector('textarea') ? form.querySelector('textarea').value : '';
+  var select = form.querySelector('select') ? form.querySelector('select').value : '';
+  var radio = form.querySelector('input[type=radio]:checked') ? form.querySelector('input[type=radio]:checked').value : '';
+  var detail = textarea || select || radio || '';
+
+  var data = {
+    type: label,
+    name: name,
+    phone: phone,
+    detail: detail,
+    amount: label.match(/[\d,]+원/) ? label.match(/[\d,]+원/)[0] : ''
+  };
+
+  fetch(SCRIPT_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data)
+  }).catch(function(){});
+
+  document.getElementById('form-' + successId.replace('success-', '')).style.display = 'none';
+  var s = document.getElementById(successId);
+  s.style.display = 'block';
 }
 function copyText(text){
   navigator.clipboard.writeText(text).then(function(){
