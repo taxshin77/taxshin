@@ -412,8 +412,24 @@
 </div>
 
 <script>
-// ── 여기에 Apps Script 웹앱 URL을 넣으세요 ──
 const ENDPOINT = "https://script.google.com/macros/s/AKfycbxWoXgDpLeY3XIUBKa5Tz_-luzF2AOGezmd5T8qo8FxWLGdet5frxRyc0O9W_L9MMw1cA/exec";
+
+// ── 유입 경로 ──────────────────────────────
+// 주소 뒤에 ?from=blog 처럼 붙이면 시트에 기록됩니다.
+const SOURCES = {
+  blog:    '네이버블로그',
+  threads: '쓰레드',
+  insta:   '인스타',
+  youtube: '유튜브',
+  shorts:  '유튜브쇼츠',
+  kakao:   '카톡채널',
+  place:   '스마트플레이스',
+  card:    '명함',
+  lecture: '강의',
+  danggn:  '당근'
+};
+const FROM = (new URLSearchParams(location.search).get('from') || '').trim().slice(0, 20);
+const SOURCE_LABEL = SOURCES[FROM] || FROM || '직접';
 
 const form = document.getElementById('form');
 const btn  = document.getElementById('btn');
@@ -464,7 +480,7 @@ form.addEventListener('submit', async (e)=>{
   const data = Object.fromEntries(fd.entries());
   data.agree = '동의';
   data.submittedAt = new Date().toLocaleString('ko-KR');
-  data.source = '세무사가간다 신청폼';
+  data.source = SOURCE_LABEL;
 
   try{
     await fetch(ENDPOINT, {
