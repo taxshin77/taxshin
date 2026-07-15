@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>세무사가 간다 · 신청 | 신봉근 세무회계</title>
+<meta name="description" content="세무사가 직접 찾아갑니다. 가게든 아파트든 땅이든. 서울·경기 다섯 분 모십니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0F1E46;
+    --navy-soft:#1B2C5C;
+    --gold:#C9A84C;
+    --gold-soft:#F2EBD6;
+    --paper:#FBFAF7;
+    --line:#E3E0D8;
+    --ink:#1C1C1C;
+    --muted:#767268;
+    --danger:#B3462F;
+    --radius:4px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Noto Sans KR','Noto Sans CJK KR',-apple-system,sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:640px;margin:0 auto;padding:0 20px 80px}
+
+  /* ── Hero ───────────────────────────── */
+  .hero{
+    background:var(--navy);
+    color:#fff;
+    padding:56px 20px 48px;
+    margin-bottom:40px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:3px;
+    background:var(--gold);
+  }
+  .hero-inner{max-width:640px;margin:0 auto}
+  .eyebrow{
+    font-size:12px;letter-spacing:.22em;color:var(--gold);
+    font-weight:700;margin-bottom:14px;
+  }
+  .hero h1{
+    font-size:34px;font-weight:900;line-height:1.3;letter-spacing:-.02em;
+    margin-bottom:18px;
+  }
+  .hero h1 em{font-style:normal;color:var(--gold)}
+  .hero p{font-size:15px;color:rgba(255,255,255,.78);margin-bottom:8px}
+  .hero .rule{
+    display:inline-block;margin-top:20px;padding:7px 14px;
+    border:1px solid rgba(201,168,76,.5);border-radius:100px;
+    font-size:13px;color:var(--gold);font-weight:500;
+  }
+
+  /* ── Notice ─────────────────────────── */
+  .notice{
+    background:var(--gold-soft);
+    border-left:3px solid var(--gold);
+    padding:18px 20px;
+    font-size:14px;
+    margin-bottom:36px;
+  }
+  .notice strong{color:var(--navy)}
+
+  /* ── Form structure ─────────────────── */
+  .field{margin-bottom:30px}
+  .label{
+    display:block;font-weight:700;font-size:15px;color:var(--navy);
+    margin-bottom:4px;
+  }
+  .label .req{color:var(--danger);font-size:13px;margin-left:3px}
+  .hint{font-size:13px;color:var(--muted);margin-bottom:12px}
+
+  input[type=text],input[type=tel],textarea,select{
+    width:100%;padding:13px 14px;
+    border:1px solid var(--line);border-radius:var(--radius);
+    font-family:inherit;font-size:15px;background:#fff;color:var(--ink);
+    transition:border-color .15s, box-shadow .15s;
+  }
+  textarea{min-height:110px;resize:vertical;line-height:1.6}
+  input:focus,textarea:focus,select:focus{
+    outline:none;border-color:var(--navy);
+    box-shadow:0 0 0 3px rgba(15,30,70,.09);
+  }
+  input::placeholder,textarea::placeholder{color:#B5B1A6}
+
+  /* ── Choice cards ───────────────────── */
+  .choices{display:grid;gap:9px}
+  .choices.two{grid-template-columns:1fr 1fr}
+  .choice{
+    position:relative;display:block;cursor:pointer;
+    border:1px solid var(--line);border-radius:var(--radius);
+    background:#fff;padding:14px 16px;
+    transition:border-color .15s, background .15s;
+  }
+  .choice input{position:absolute;opacity:0;width:0;height:0}
+  .choice-title{font-weight:700;font-size:15px;color:var(--ink)}
+  .choice-tag{
+    font-size:11px;font-weight:700;letter-spacing:.06em;
+    color:var(--gold);margin-left:7px;
+  }
+  .choice-desc{font-size:13px;color:var(--muted);margin-top:4px;line-height:1.55}
+  .choice:hover{border-color:#B8B3A5}
+  .choice:has(input:checked){
+    border-color:var(--navy);background:#F4F6FB;
+    box-shadow:inset 3px 0 0 var(--navy);
+  }
+  .choice:has(input:checked) .choice-title{color:var(--navy)}
+  .choice:has(input:focus-visible){outline:2px solid var(--gold);outline-offset:2px}
+
+  /* ── Conditional blocks ─────────────── */
+  .cond{display:none}
+  .cond.on{display:block;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+
+  .divider{
+    display:flex;align-items:center;gap:14px;
+    margin:44px 0 30px;color:var(--muted);
+    font-size:12px;letter-spacing:.18em;font-weight:700;
+  }
+  .divider::before,.divider::after{
+    content:"";flex:1;height:1px;background:var(--line);
+  }
+
+  /* ── Consent ────────────────────────── */
+  .consent{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px;font-size:13px;color:var(--muted);margin-bottom:14px;
+    max-height:120px;overflow-y:auto;line-height:1.65;
+  }
+  .check{
+    display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:14px;
+  }
+  .check input{margin-top:5px;width:16px;height:16px;accent-color:var(--navy);flex-shrink:0}
+
+  /* ── Submit ─────────────────────────── */
+  .submit{
+    width:100%;margin-top:34px;padding:17px;
+    background:var(--navy);color:#fff;border:none;border-radius:var(--radius);
+    font-family:inherit;font-size:16px;font-weight:700;letter-spacing:.02em;
+    cursor:pointer;transition:background .15s;
+  }
+  .submit:hover{background:var(--navy-soft)}
+  .submit:disabled{background:#9B9789;cursor:not-allowed}
+  .submit:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .err{
+    color:var(--danger);font-size:14px;margin-top:12px;text-align:center;
+    display:none;
+  }
+  .err.on{display:block}
+
+  .foot{
+    margin-top:44px;padding-top:26px;border-top:1px solid var(--line);
+    font-size:13px;color:var(--muted);text-align:center;line-height:2;
+  }
+  .foot b{color:var(--navy);display:block;font-size:14px;margin-bottom:6px}
+
+  /* ── Done state ─────────────────────── */
+  #done{display:none;text-align:center;padding:60px 0}
+  #done.on{display:block}
+  #done .mark{
+    width:56px;height:56px;border-radius:50%;background:var(--navy);
+    color:var(--gold);font-size:26px;line-height:56px;margin:0 auto 22px;
+  }
+  #done h2{font-size:24px;color:var(--navy);font-weight:900;margin-bottom:14px}
+  #done p{color:var(--muted);font-size:15px;margin-bottom:6px}
+
+  @media (max-width:520px){
+    .hero{padding:44px 20px 38px}
+    .hero h1{font-size:27px}
+    .choices.two{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">세 무 사 가  간 다</div>
+    <h1>가게든, 아파트든, 땅이든.<br><em>직접 갑니다.</em></h1>
+    <p>한 시간 듣고, 제일 큰 문제 하나를 찾아드립니다.</p>
+    <p>조건은 촬영 협조 하나입니다.</p>
+    <div class="rule">서울·경기 · 첫 다섯 분</div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <form id="form" novalidate>
+
+    <div class="notice">
+      <strong>상담비는 받지 않습니다.</strong> 대신 촬영을 허락해주시면 됩니다.
+      민감한 이야기가 나오면 그 자리에서 카메라를 끕니다. 편집본은 업로드 전에 먼저 보내드리고,
+      빼달라고 하시는 부분은 뺍니다.
+    </div>
+
+    <!-- 상담 유형 -->
+    <div class="field">
+      <label class="label">어떤 상담이신가요<span class="req">*</span></label>
+      <div class="hint">선택에 따라 아래 질문이 달라집니다.</div>
+      <div class="choices">
+        <label class="choice">
+          <input type="radio" name="type" value="상속" required>
+          <div class="choice-title">상속<span class="choice-tag">현장 편</span></div>
+          <div class="choice-desc">상속받은 부동산을 팔지 보유할지, 신고를 어떻게 할지</div>
+        </label>
+        <label class="choice">
+          <input type="radio" name="type" value="증여">
+          <div class="choice-title">증여<span class="choice-tag">현장 편</span></div>
+          <div class="choice-desc">자녀에게 넘기는 방법과 시점, 부담부증여 여부</div>
+        </label>
+        <label class="choice">
+          <input type="radio" name="type" value="양도">
+          <div class="choice-title">양도<span class="choice-tag">현장 편</span></div>
+          <div class="choice-desc">지금 팔면 세금이 얼마인지, 언제 파는 게 나은지</div>
+        </label>
+        <label class="choice">
+          <input type="radio" name="type" value="자영업 세무">
+          <div class="choice-title">자영업 세무<span class="choice-tag">가게 편</span></div>
+          <div class="choice-desc">부가세, 종합소득세, 경비 처리, 법인 전환</div>
+        </label>
+      </div>
+    </div>
+
+    <div class="divider">기 본 정 보</div>
+
+    <div class="field">
+      <label class="label" for="name">성함<span class="req">*</span></label>
+      <input type="text" id="name" name="name" placeholder="홍길동" required>
+    </div>
+
+    <div class="field">
+      <label class="label" for="phone">연락처<span class="req">*</span></label>
+      <div class="hint">이 번호로 제가 직접 전화드립니다.</div>
+      <input type="tel" id="phone" name="phone" placeholder="010-0000-0000" required>
+    </div>
+
+    <div class="field">
+      <label class="label" for="area">지역<span class="req">*</span></label>
+      <div class="hint">구 단위로 적어주세요. 서울·경기만 갈 수 있습니다.</div>
+      <input type="text" id="area" name="area" placeholder="예) 서울 송파구 / 경기 고양시 일산동구" required>
+    </div>
+
+    <!-- 현장 편 전용 -->
+    <div class="cond" id="c-estate">
+      <div class="divider">부 동 산</div>
+
+      <div class="field">
+        <label class="label">어떤 부동산인가요</label>
+        <div class="choices two">
+          <label class="choice"><input type="radio" name="asset" value="아파트·주택"><div class="choice-title">아파트 · 주택</div></label>
+          <label class="choice"><input type="radio" name="asset" value="상가·건물"><div class="choice-title">상가 · 건물</div></label>
+          <label class="choice"><input type="radio" name="asset" value="토지"><div class="choice-title">토지</div></label>
+          <label class="choice"><input type="radio" name="asset" value="기타·복합"><div class="choice-title">기타 · 복합</div></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="label">관련된 분이 몇 분이신가요</label>
+        <div class="hint">상속인이 여러 분이면 다른 분들께 영향이 갈 내용은 다루지 않습니다.</div>
+        <div class="choices two">
+          <label class="choice"><input type="radio" name="parties" value="본인 혼자"><div class="choice-title">본인 혼자</div></label>
+          <label class="choice"><input type="radio" name="parties" value="2~3명"><div class="choice-title">2~3명</div></label>
+          <label class="choice"><input type="radio" name="parties" value="4명 이상"><div class="choice-title">4명 이상</div></label>
+          <label class="choice"><input type="radio" name="parties" value="아직 모름"><div class="choice-title">아직 모름</div></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="label">정해진 기한이 있나요</label>
+        <div class="hint">상속세 신고기한, 잔금일, 계약 예정일 같은 것이 있으면요.</div>
+        <div class="choices two">
+          <label class="choice"><input type="radio" name="deadline" value="한 달 안"><div class="choice-title">한 달 안</div></label>
+          <label class="choice"><input type="radio" name="deadline" value="3개월 안"><div class="choice-title">3개월 안</div></label>
+          <label class="choice"><input type="radio" name="deadline" value="6개월 안"><div class="choice-title">6개월 안</div></label>
+          <label class="choice"><input type="radio" name="deadline" value="아직 없음"><div class="choice-title">아직 없음</div></label>
+        </div>
+      </div>
+    </div>
+
+    <!-- 가게 편 전용 -->
+    <div class="cond" id="c-biz">
+      <div class="divider">가 게</div>
+
+      <div class="field">
+        <label class="label" for="biz">상호와 업종</label>
+        <input type="text" id="biz" name="biz" placeholder="예) 봉셈국수 / 한식 음식점">
+      </div>
+
+      <div class="field">
+        <label class="label">사업 연차</label>
+        <div class="choices two">
+          <label class="choice"><input type="radio" name="years" value="1년 미만"><div class="choice-title">1년 미만</div></label>
+          <label class="choice"><input type="radio" name="years" value="1~3년"><div class="choice-title">1~3년</div></label>
+          <label class="choice"><input type="radio" name="years" value="3~10년"><div class="choice-title">3~10년</div></label>
+          <label class="choice"><input type="radio" name="years" value="10년 이상"><div class="choice-title">10년 이상</div></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="label">지금 기장 맡기는 세무사가 있나요</label>
+        <div class="hint">있다고 해서 안 가는 건 아닙니다. 그냥 알고 가려는 겁니다.</div>
+        <div class="choices two">
+          <label class="choice"><input type="radio" name="bookkeeper" value="없음"><div class="choice-title">없음</div></label>
+          <label class="choice"><input type="radio" name="bookkeeper" value="있음"><div class="choice-title">있음</div></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider">상 황</div>
+
+    <div class="field">
+      <label class="label" for="story">제일 답답한 게 뭔가요<span class="req">*</span></label>
+      <div class="hint">길게 안 쓰셔도 됩니다. 두세 줄이면 충분합니다. 구체적일수록 제가 준비해서 갑니다.</div>
+      <textarea id="story" name="story" placeholder="예) 작년에 아버지 돌아가시고 형제 셋이 아파트를 나눠 받았습니다. 지금 형이 살고 있는데 팔자는 얘기가 나와서요. 세금이 얼마나 나올지, 지금 파는 게 나은지 모르겠습니다." required></textarea>
+    </div>
+
+    <div class="field">
+      <label class="label">어디서 뵐까요</label>
+      <div class="choices">
+        <label class="choice">
+          <input type="radio" name="place" value="해당 부동산 앞">
+          <div class="choice-title">해당 부동산 앞</div>
+          <div class="choice-desc">그 아파트, 그 상가, 그 땅 앞에서 뵙습니다</div>
+        </label>
+        <label class="choice">
+          <input type="radio" name="place" value="가게">
+          <div class="choice-title">가게</div>
+          <div class="choice-desc">영업에 방해 안 되는 시간으로 맞추겠습니다</div>
+        </label>
+        <label class="choice">
+          <input type="radio" name="place" value="협의">
+          <div class="choice-title">통화하고 정하기</div>
+          <div class="choice-desc">사정이 있으시면 연락드려서 맞추겠습니다</div>
+        </label>
+      </div>
+    </div>
+
+    <div class="divider">촬 영  범 위</div>
+
+    <div class="field">
+      <label class="label">어디까지 나가도 괜찮으신가요<span class="req">*</span></label>
+      <div class="hint">부담되시면 안 나오셔도 됩니다. 고르시는 대로 합니다.</div>
+      <div class="choices">
+        <label class="choice">
+          <input type="radio" name="exposure" value="A" required>
+          <div class="choice-title">A. 얼굴 · 상호 · 전면 노출<span class="choice-tag" id="tag-a">가게 편 추천</span></div>
+          <div class="choice-desc">가게 홍보용 영상을 따로 편집해서 드립니다. 한 번 촬영으로 두 개가 나옵니다. 인스타나 플레이스에 올리시면 됩니다.</div>
+        </label>
+        <label class="choice">
+          <input type="radio" name="exposure" value="B">
+          <div class="choice-title">B. 얼굴은 빼고</div>
+          <div class="choice-desc">뒷모습이나 손 위주로 찍습니다. 상호나 위치만 나갑니다.</div>
+        </label>
+        <label class="choice">
+          <input type="radio" name="exposure" value="C">
+          <div class="choice-title">C. 완전 익명<span class="choice-tag" id="tag-c" style="display:none">상속·증여·양도 추천</span></div>
+          <div class="choice-desc">저만 나옵니다. 음성도 변조합니다. 재산 이야기는 이쪽을 권해드립니다.</div>
+        </label>
+      </div>
+    </div>
+
+    <div class="divider">동 의</div>
+
+    <div class="consent">
+      수집 항목 : 성함, 연락처, 지역, 상담 유형, 상황 내용, 촬영 범위 선택<br>
+      이용 목적 : 방문 상담 일정 조율 및 상담 준비<br>
+      보유 기간 : 상담 종료 후 1년 (신청자가 요청하면 즉시 삭제)<br>
+      촬영에 관하여 : 촬영 여부와 노출 범위는 신청자가 정합니다. 현장에서 언제든 촬영 중단을 요청하실 수 있습니다.
+      금액은 정확히 노출하지 않고 구간으로만 표현합니다. 편집본은 업로드 전에 먼저 보내드리며,
+      최종 확인을 받은 뒤에만 공개합니다. 확인을 안 해주시면 공개하지 않습니다.<br>
+      동의를 거부하실 수 있으며, 이 경우 신청 접수가 되지 않습니다.
+    </div>
+
+    <label class="check">
+      <input type="checkbox" name="agree" id="agree" required>
+      <span>위 내용을 확인했고, 개인정보 수집과 촬영 진행 방식에 동의합니다.<span class="req">*</span></span>
+    </label>
+
+    <button type="submit" class="submit" id="btn">신청서 보내기</button>
+    <div class="err" id="err"></div>
+
+  </form>
+
+  <div id="done">
+    <div class="mark">✓</div>
+    <h2>신청 잘 받았습니다</h2>
+    <p>제가 직접 읽고, 순서대로 연락드리겠습니다.</p>
+    <p>첫 다섯 분만 모시는 거라 시간이 조금 걸릴 수 있습니다.</p>
+    <p style="margin-top:22px;color:var(--navy);font-weight:700">직원 안 보냅니다. 제가 갑니다.</p>
+  </div>
+
+  <div class="foot">
+    <b>신봉근 세무회계 · 세무사 신봉근</b>
+    서울 서초구 효령로72길 22, 3층 303호<br>
+    010-3343-8364 · taxshin77@naver.com<br>
+    작아서 더 잘합니다
+  </div>
+
+</div>
+
+<script>
+// ── 여기에 Apps Script 웹앱 URL을 넣으세요 ──
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbxWoXgDpLeY3XIUBKa5Tz_-luzF2AOGezmd5T8qo8FxWLGdet5frxRyc0O9W_L9MMw1cA/exec";
+
+const form = document.getElementById('form');
+const btn  = document.getElementById('btn');
+const err  = document.getElementById('err');
+const cEstate = document.getElementById('c-estate');
+const cBiz    = document.getElementById('c-biz');
+const tagA = document.getElementById('tag-a');
+const tagC = document.getElementById('tag-c');
+
+// 상담 유형에 따라 질문 분기
+form.querySelectorAll('input[name=type]').forEach(el=>{
+  el.addEventListener('change', ()=>{
+    const isBiz = el.value === '자영업 세무';
+    cEstate.classList.toggle('on', !isBiz);
+    cBiz.classList.toggle('on', isBiz);
+    tagA.style.display = isBiz ? '' : 'none';
+    tagC.style.display = isBiz ? 'none' : '';
+    // 만날 장소 기본값
+    const place = isBiz ? '가게' : '해당 부동산 앞';
+    const target = form.querySelector(`input[name=place][value="${place}"]`);
+    if (target && !form.querySelector('input[name=place]:checked')) target.checked = true;
+  });
+});
+
+function show(msg){ err.textContent = msg; err.classList.add('on'); }
+
+form.addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  err.classList.remove('on');
+
+  const need = [['type','상담 유형을 골라주세요'],
+                ['exposure','촬영 범위를 골라주세요']];
+  for (const [n,m] of need){
+    if(!form.querySelector(`input[name=${n}]:checked`)) return show(m);
+  }
+  for (const id of ['name','phone','area','story']){
+    if(!document.getElementById(id).value.trim()){
+      document.getElementById(id).focus();
+      return show('빈 칸이 있습니다.');
+    }
+  }
+  if(!document.getElementById('agree').checked) return show('동의에 체크해주세요.');
+
+  btn.disabled = true;
+  btn.textContent = '보내는 중...';
+
+  const fd = new FormData(form);
+  const data = Object.fromEntries(fd.entries());
+  data.agree = '동의';
+  data.submittedAt = new Date().toLocaleString('ko-KR');
+  data.source = '세무사가간다 신청폼';
+
+  try{
+    await fetch(ENDPOINT, {
+      method:'POST',
+      mode:'no-cors',
+      body: JSON.stringify(data)   // Content-Type 지정하지 않음 (preflight 회피)
+    });
+    form.style.display = 'none';
+    document.getElementById('done').classList.add('on');
+    window.scrollTo({top:0, behavior:'smooth'});
+  }catch(e){
+    btn.disabled = false;
+    btn.textContent = '신청서 보내기';
+    show('전송이 안 됐습니다. 010-3343-8364로 바로 연락 주세요.');
+  }
+});
+</script>
+</body>
+</html>
